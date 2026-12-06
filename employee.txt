@@ -1,0 +1,81 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+class Employee {
+private:
+    string Name;
+    int idNumber;
+    string Department;
+    string Position;
+
+public:
+    // 1. باني يستقبل جميع البيانات الأربع
+    Employee(string name, int id, string dept, string pos) {
+        Name = name;
+        idNumber = id;
+        Department = dept;
+        Position = pos;
+    }
+
+    // 2. باني يستقبل الاسم ورقم التعريف فقط
+    Employee(string name, int id) {
+        Name = name;
+        idNumber = id;
+        Department = "";
+        Position = "";
+    }
+
+    // 3. باني افتراضي (Default Constructor)
+    Employee() {
+        Name = "";
+        idNumber = 0;
+        Department = "";
+        Position = "";
+    }
+
+    // دوال التعديل (Mutators)
+    void setName(string name) { Name = name; }
+    void setIdNumber(int id) { idNumber = id; }
+    void setDepartment(string dept) { Department = dept; }
+    void setPosition(string pos) { Position = pos; }
+// دوال القراءة (Accessors)
+    string getName() const { return Name; }
+    int getIdNumber() const { return idNumber; }
+    string getDepartment() const { return Department; }
+    string getPosition() const { return Position; }
+
+    // دالة مساعدة لعرض بيانات الموظف بشكل منظم
+    void display() const {
+        cout << left << setw(18) << Name
+             << setw(12) << idNumber
+             << setw(18) << Department
+             << setw(18) << Position << endl;
+    }
+};
+
+int main() {
+    // إنشاء الكائنات الخمسة حسب الجدول المطلوب
+    Employee emp1("Susan Meyers", 47899, "Accounting", "Vice President");
+    Employee emp2("Mark Jones", 39119, "IT", "Programmer");
+    Employee emp3("Jay Rogers", 81447, "Manufacturing", "Engineer");
+    Employee emp4("Lionel Messi", 52362, "HR", "Manager");
+    Employee emp5("Roger Federer", 54124, "Finance", "Auditor");
+
+    // طباعة رأس الجدول
+    cout << left << setw(18) << "Name"
+         << setw(12) << "ID Number"
+         << setw(18) << "Department"
+         << setw(18) << "Position" << endl;
+    cout << "----------------------------------------------------------------" << endl;
+
+    // طباعة بيانات الموظفين
+    emp1.display();
+    emp2.display();
+    emp3.display();
+    emp4.display();
+    emp5.display();
+
+    return 0;
+}

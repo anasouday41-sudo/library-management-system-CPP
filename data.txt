@@ -1,0 +1,81 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Date {
+private:
+    int month;
+    int day;
+    int year;
+
+    // مصفوفة مساعدة لتحويل رقم الشهر إلى اسمه عند الطباعة
+    string getMonthName() const {
+        string months[12] = {
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        };
+        return months[month - 1];
+    }
+
+public:
+    // الباني الافتراضي (Default Constructor)
+    Date() {
+        month = 1;
+        day = 1;
+        year = 2000;
+    }
+
+    // دوال التعديل (Mutator Functions) مع التحقق من المدخلات
+    void setMonth(int m) {
+        if (m >= 1 && m <= 12) {
+            month = m;
+        } else {
+            cout << "Invalid month! Must be between 1 and 12." << endl;
+        }
+    }
+
+    void setDay(int d) {
+        if (d >= 1 && d <= 31) {
+            day = d;
+        } else {
+            cout << "Invalid day! Must be between 1 and 31." << endl;
+        }
+    }
+
+    void setYear(int y) {
+        year = y;
+    }
+
+    // دوال الطباعة بالصيغ الثلاث المطلوبة
+    void printFormat1() const {
+        cout << month << "/" << day << "/" << year << endl;
+    }
+
+    void printFormat2() const {
+        cout << getMonthName() << " " << day << ", " << year << endl;
+    }
+
+    void printFormat3() const {
+        cout << day << " " << getMonthName() << " " << year << endl;
+    }
+};
+
+int main() {
+    Date d1;
+
+    // تعيين التاريخ 12/25/2012
+    d1.setMonth(12);
+    d1.setDay(25);
+    d1.setYear(2012);
+
+    // طباعة الصيغ الثلاث
+    d1.printFormat1(); // 12/25/2012
+    d1.printFormat2(); // December 25, 2012
+    d1.printFormat3(); // 25 December 2012
+
+    cout << "\nTesting input validation:" << endl;
+    d1.setMonth(15);   // قيمة خاطئة
+    d1.setDay(0);      // قيمة خاطئة
+
+    return 0;
+}
