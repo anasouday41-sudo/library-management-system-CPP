@@ -1,0 +1,50 @@
+#ifndef EMPLOYEE_H
+#define EMPLOYEE_H
+
+#include <string>
+using namespace std;
+
+class Employee {
+private:
+    int EmployeeId;
+    string name;
+    string designation;
+    int hourlyPayRate;
+    int numberOfHoursWorked;
+    const int WEEKLY_WORKING_HOURS;
+
+public:
+    // باني افتراضي (Default Constructor)
+    Employee();
+
+    // باني بمعاملات (Parameterized Constructor)
+    Employee(int id, string empName, string empDesignation, int payRate, int hoursWorked);
+
+    // الهادم (Destructor)
+    ~Employee();
+
+    // دوال التعديل (Mutators)
+    void setEmployeeId(int id);
+    void setName(string empName);
+    void setDesignation(string empDesignation);
+    void setHourlyPayRate(int payRate);
+    void setNumberOfHoursWorked(int hoursWorked);
+
+    // دوال القراءة (Accessors - const)
+    int getEmployeeId() const;
+    string getName() const;
+    string getDesignation() const;
+    int getHourlyPayRate() const;
+    int getNumberOfHoursWorked() const;
+    int getWeeklyWorkingHours() const;
+
+    // دوال حساب الرواتب والساعات الإضافية
+    int calculateOverTime() const;
+    int calculateWeeklySalary();
+    int calculateMonthlySalary();
+
+    // دالة مساعدة لعرض البيانات (const)
+    void displayInfo() const;
+};
+
+#endif

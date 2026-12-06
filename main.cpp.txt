@@ -1,0 +1,40 @@
+#include <iostream>
+#include "Employee.h"
+using namespace std;
+
+int main() {
+    // 1. اختبار المثال المذكور في السؤال (100 للأجر و 52 ساعة)
+    Employee emp1(101, "Ali Ahmed", "Developer", 100, 52);
+    emp1.displayInfo();
+    cout << "Overtime Hours: " << emp1.calculateOverTime() << endl;
+    cout << "Weekly Salary: " << emp1.calculateWeeklySalary() << endl;
+    cout << "Hours after reset: " << emp1.getNumberOfHoursWorked() << "\n\n";
+
+    // 2. استخدام مؤشر إلى كائن (Pointer to Object)
+    Employee* empPtr = new Employee(102, "Sara Karim", "QA Engineer", 80, 40);
+    empPtr->displayInfo();
+    cout << "Monthly Salary (4 weeks): " << empPtr->calculateMonthlySalary() << "\n\n";
+
+    // تحرير الذاكرة لتجنب memory leak و dangling pointer
+    delete empPtr;
+    empPtr = nullptr;
+
+    // 3. استخدام مصفوفة من الكائنات (Array of Objects)
+    Employee team[2] = {
+        Employee(103, "Omar Zaid", "Architect", 120, 45),
+        Employee() // يستخدم الباني الافتراضي
+    };
+
+    team[1].setEmployeeId(104);
+    team[1].setName("Noor Hassan");
+    team[1].setDesignation("Intern");
+    team[1].setHourlyPayRate(50);
+    team[1].setNumberOfHoursWorked(30);
+
+    for (int i = 0; i < 2; i++) {
+        team[i].displayInfo();
+        cout << "Weekly Salary: " << team[i].calculateWeeklySalary() << endl;
+    }
+
+    return 0;
+}

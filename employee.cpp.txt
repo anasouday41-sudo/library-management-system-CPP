@@ -1,0 +1,105 @@
+#include "Employee.h"
+#include <iostream>
+using namespace std;
+
+// الباني الافتراضي مع تهيئة العضو الثابت
+Employee::Employee()
+    : EmployeeId(0), name(""), designation(""), hourlyPayRate(0), numberOfHoursWorked(0), WEEKLY_WORKING_HOURS(40) {
+}
+
+// الباني بمعاملات مع تهيئة العضو الثابت
+Employee::Employee(int id, string empName, string empDesignation, int payRate, int hoursWorked)
+    : EmployeeId(id), name(empName), designation(empDesignation), hourlyPayRate(payRate), numberOfHoursWorked(hoursWorked), WEEKLY_WORKING_HOURS(40) {
+}
+
+// الهادم
+Employee::~Employee() {
+    // لا توجد موارد ديناميكية مخصصة هنا، لكن نترك الهادم معرفاً حسب المطلوب
+}
+
+// Mutators
+void Employee::setEmployeeId(int id) {
+    EmployeeId = id;
+}
+
+void Employee::setName(string empName) {
+    name = empName;
+}
+
+void Employee::setDesignation(string empDesignation) {
+    designation = empDesignation;
+}
+
+void Employee::setHourlyPayRate(int payRate) {
+    if (payRate >= 0) {
+        hourlyPayRate = payRate;
+    }
+}
+
+void Employee::setNumberOfHoursWorked(int hoursWorked) {
+    if (hoursWorked >= 0) {
+        numberOfHoursWorked = hoursWorked;
+    }
+}
+
+// Accessors (const)
+int Employee::getEmployeeId() const {
+    return EmployeeId;
+}
+
+string Employee::getName() const {
+    return name;
+}
+
+string Employee::getDesignation() const {
+    return designation;
+}
+
+int Employee::getHourlyPayRate() const {
+    return hourlyPayRate;
+}
+
+int Employee::getNumberOfHoursWorked() const {
+    return numberOfHoursWorked;
+}
+
+int Employee::getWeeklyWorkingHours() const {
+    return WEEKLY_WORKING_HOURS;
+}
+
+// حساب ساعات العمل الإضافية
+int Employee::calculateOverTime() const {
+    if (numberOfHoursWorked > WEEKLY_WORKING_HOURS) {
+        return numberOfHoursWorked - WEEKLY_WORKING_HOURS;
+    }
+    return 0;
+}// حساب الراتب الأسبوعي وتصفير عداد الساعات
+int Employee::calculateWeeklySalary() {
+    int regularHours = (numberOfHoursWorked > WEEKLY_WORKING_HOURS) ? WEEKLY_WORKING_HOURS : numberOfHoursWorked;
+    int overtimeHours = calculateOverTime();
+
+    double regularPay = regularHours * hourlyPayRate;
+    double overtimePay = overtimeHours * (hourlyPayRate * 1.5);
+
+    int totalWeeklySalary = static_cast<int>(regularPay + overtimePay);
+
+    // إعادة تصفير عداد ساعات العمل كما هو مذكور في التعليق
+    numberOfHoursWorked = 0;
+
+    return totalWeeklySalary;
+}
+
+// حساب الراتب الشهري (4 أسابيع) وتصفير العداد
+int Employee::calculateMonthlySalary() {
+    int weeklyPay = calculateWeeklySalary();
+    return weeklyPay * 4;
+}
+
+// طباعة معلومات الموظف
+void Employee::displayInfo() const {
+    cout << "ID: " << EmployeeId
+         << " | Name: " << name
+         << " | Designation: " << designation
+         << " | Rate: " << hourlyPayRate
+         << " | Hours Worked: " << numberOfHoursWorked << endl;
+}
